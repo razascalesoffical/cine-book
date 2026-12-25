@@ -57,3 +57,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 .card{border:2px solid var(--accent);box-shadow:0 0 18px -6px var(--accent)}
 .card:hover{border-color:var(--accent);box-shadow:0 0 34px -4px var(--accent)}
 .card .poster{background:linear-gradient(150deg,var(--accent),#0b0d12 90%)}
+select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;max-width:100%}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}

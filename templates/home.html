@@ -8,8 +8,9 @@
 <h2>Now Showing</h2>
 <div class="grid">
   {% for s in shows %}
- <article class="card" style="--accent: {{ s.theme_color or '#f5c451' }}">
-    <div class="poster {{ loop.cycle('p1', 'p2', 'p3') }}">
+  <article class="card" style="--accent: {{ s.theme_color or '#f5c451' }}">
+    <div class="poster">
+      {% if s.poster %}<img src="{{ url_for('static', filename='posters/' ~ s.poster) }}" alt="{{ s.title }}" onerror="this.remove()">{% endif %}
       <span class="tag">{{ s.genre }}</span>
       <h3>{{ s.title }}</h3>
     </div>

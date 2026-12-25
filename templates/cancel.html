@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="center">Cancel Booking</h1>
+{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+<form method="post" class="panel fields">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input name="booking_id" placeholder="Booking ID" required>
+  <input name="phone" placeholder="Phone used for booking" required>
+  <button class="btn">Cancel Booking</button>
+</form>
+{% endblock %}

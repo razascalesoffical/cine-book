@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Panel</h1>
+<p><a class="btn" href="/logout">Logout</a></p>
+{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+<h2>Add Show</h2>
+<form method="post" class="panel fields">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <select name="movie_id">{% for m in movies %}<option value="{{ m.movie_id }}">{{ m.title }}</option>{% endfor %}</select>
+  <select name="screen_id">{% for s in screens %}<option value="{{ s.screen_id }}">{{ s.screen_name }}</option>{% endfor %}</select>
+  <input type="datetime-local" name="show_time" required>
+  <input type="number" name="price" min="1" placeholder="Price" required>
+  <button class="btn">Add</button>
+</form>
+<h2>Revenue</h2>
+<table><tr><th>Movie</th><th>Bookings</th><th>Revenue</th></tr>
+{% for r in report %}<tr><td>{{ r.title }}</td><td>{{ r.bookings }}</td><td>Rs {{ r.revenue|int }}</td></tr>{% endfor %}
+</table>
+<h2>Recent Bookings</h2>
+<table><tr><th>ID</th><th>Name</th><th>Movie</th><th>Status</th></tr>
+{% for b in recent %}<tr><td>{{ b.booking_id }}</td><td>{{ b.full_name }}</td><td>{{ b.title }}</td><td>{{ b.status }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

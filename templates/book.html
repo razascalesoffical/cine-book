@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head">
+  <h1>{{ show.title }}</h1>
+  <p class="muted">{{ show.show_time.strftime('%a, %d %b · %I:%M %p') }} · {{ show.screen_name }} · Rs {{ show.price|int }} per seat</p>
+</div>
+{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <div class="hall">
+    <div class="screen"></div>
+    <p class="muted center">SCREEN</p>
+    <div class="seats">
+      {% for row in layout %}
+      <div class="line">
+        {% for seat in row %}
+        <label class="seat {% if loop.index == row|length // 2 %}aisle{% endif %}" title="{{ seat }}">
+          <input type="checkbox" name="seats" value="{{ seat }}" {% if seat in booked %}disabled{% endif %}>
+          <span>{{ seat }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="legend"><i></i>Available <i class="sel"></i>Selected <i class="sold"></i>Booked</div>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <div><small class="muted">SEATS</small><br><b id="picked">None</b></div>
+      <div><small class="muted">TOTAL</small><br><b class="price" id="total" data-price="{{ show.price|int }}">Rs 0</b></div>
+    </div>
+    <div class="fields">
+      <input name="name" placeholder="Full name" maxlength="60" required>
+      <input name="phone" placeholder="Phone (03001234567)" pattern="[0-9]{10,15}" required>
+      <button class="btn">Confirm Booking</button>
+    </div>
+  </div>
+</form>
+<script>
+  const price = Number(document.getElementById('total').dataset.price);
+  const boxes = document.querySelectorAll('input[name="seats"]');
+  function update() {
+    const chosen = [...boxes].filter(b => b.checked).map(b => b.value);
+    document.getElementById('picked').textContent = chosen.join(', ') || 'None';
+    document.getElementById('total').textContent = 'Rs ' + chosen.length * price;
+  }
+  boxes.forEach(b => b.addEventListener('change', update));
+  update();
+</script>
+{% endblock %}

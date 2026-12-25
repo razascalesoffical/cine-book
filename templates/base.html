@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineBook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="/">CINE<span>BOOK</span></a>
+    <a href="/">Now Showing</a>
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>CineBook · DBMS Lab Project · Ali Raza (9864)</footer>
+</body>
+</html>

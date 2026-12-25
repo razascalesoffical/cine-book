@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Ticket #{{ t.booking_id }}</h2>
+  <p>{{ t.title }} · {{ t.screen_name }}</p>
+  <p>{{ t.show_time.strftime('%d %b, %I:%M %p') }}</p>
+  <p>Seats: {{ seats }}</p>
+  <p>{{ t.full_name }} · Rs {{ t.total_amount }} · {{ t.status }}</p>
+</div>
+{% endblock %}{% extends "base.html" %}
+{% block content %}
+<div class="ticket">
+  <div class="top">
+    <small>{{ t.status }}</small>
+    <h2>{{ t.title }}</h2>
+    <p>{{ t.show_time.strftime('%A, %d %b %Y · %I:%M %p') }}</p>
+  </div>
+  <div class="body">
+    <div><small>SCREEN</small><b>{{ t.screen_name }}</b></div>
+    <div><small>SEATS</small><b>{{ seats }}</b></div>
+    <div><small>NAME</small><b>{{ t.full_name }}</b></div>
+    <div><small>TOTAL</small><b>Rs {{ t.total_amount|int }}</b></div>
+    <div><small>BOOKING ID</small><b>#{{ t.booking_id }}</b></div>
+  </div>
+</div>
+<p class="center"><button class="btn" onclick="window.print()">Print Ticket</button></p>
+{% endblock %}

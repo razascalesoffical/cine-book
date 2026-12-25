@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <small>BOOK YOUR SEAT</small>
+  <h1>The big screen<br>is <em>waiting.</em></h1>
+  <p>Pick a show, choose your seats, get your ticket.</p>
+</section>
+<h2>Now Showing</h2>
+<div class="grid">
+  {% for s in shows %}
+ <article class="card" style="--accent: {{ s.theme_color or '#f5c451' }}">
+    <div class="poster {{ loop.cycle('p1', 'p2', 'p3') }}">
+      <span class="tag">{{ s.genre }}</span>
+      <h3>{{ s.title }}</h3>
+    </div>
+    <div class="info">
+      <p>{{ s.show_time.strftime('%a, %d %b · %I:%M %p') }}</p>
+      <p class="muted">{{ s.screen_name }} · {{ s.duration_min }} min</p>
+      <div class="row">
+        <b class="price">Rs {{ s.price|int }}</b>
+        <a class="btn" href="/book/{{ s.show_id }}">Book Now</a>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <p class="muted">No upcoming shows.</p>
+  {% endfor %}
+</div>
+{% endblock %}
